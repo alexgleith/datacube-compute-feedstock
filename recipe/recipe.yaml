@@ -1,17 +1,21 @@
 context:
   name: datacube-compute
-  python_min: "3.10"
-  version: "0.1.1"
+  version: "0.1.2"
 
 package:
   name: ${{ name|lower }}
   version: ${{ version }}
 
 source:
-  url: https://github.com/auspatious/datacube-compute/archive/${{ version }}.tar.gz
-  sha256: 9c0392a981b7fc2a6727628d7072ffe18e9fda863056b739826b19c23625f852
-  patches:
-    - version_011.patch
+  url: https://files.pythonhosted.org/packages/source/d/datacube-compute/datacube_compute-${{ version }}.tar.gz
+  sha256: 9a20a4d7d2e25284eef09e69b0e5726e038b99e0553ab8c466f2083401101bbf
+  attestations:
+    publishers:
+      - github: auspatious/datacube-compute
+        ref: refs/tags/${{ version }}
+        repository_id: 813929022
+        owner_id: 89072187
+        environment: pypi
 
 build:
   number: 0
@@ -23,8 +27,8 @@ build:
       CARGO_PROFILE_RELEASE_LTO: fat
     content:
       - if: win
-        then: set MATURIN_PEP517_ARGS="--features=pyo3/abi3-py310"
-        else: export MATURIN_PEP517_ARGS="--features=pyo3/abi3-py310"
+        then: set MATURIN_PEP517_ARGS="--features=pyo3/abi3-py311"
+        else: export MATURIN_PEP517_ARGS="--features=pyo3/abi3-py311"
       - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
       - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   skip:
