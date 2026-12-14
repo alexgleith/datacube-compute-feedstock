@@ -1,6 +1,6 @@
 context:
   name: datacube-compute
-  version: "0.1.2"
+  version: "0.2.0"
 
 package:
   name: ${{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/d/datacube-compute/datacube_compute-${{ version }}.tar.gz
-  sha256: 9a20a4d7d2e25284eef09e69b0e5726e038b99e0553ab8c466f2083401101bbf
+  sha256: ce555edfb1473074ef771658bb3b5fb10c599b17140db2b26eba8e45996163b1
   attestations:
     publishers:
       - github: auspatious/datacube-compute
